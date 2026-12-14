@@ -39,6 +39,11 @@ The [Local User Repository](
   https://github.com/themartiancompany/lur)
 manuals.
 
+The manuals are available in HTML format on
+this repository's
+[Github pages](
+  https://themartiancompany.github.io/lur-man).
+
 ## Installation
 
 The manuals in this source repo
