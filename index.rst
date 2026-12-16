@@ -52,34 +52,34 @@ GNU Bash reference client manual
 See also
 ============
 
-.. [2]  `ur`_
+.. [2]  |ur|_
 
         Ur reference client program.
 
 
-.. [3]  `aspe`_
+.. [3]  |aspe|_
 
         Ur reference downloader client.
 
 
-.. [4]  `pub`_
+.. [4]  |pub|_
 
         Reference utility to publish packages on the Ur.
 
 
-.. [5]  `evmfs`_
+.. [5]  |evmfs|_
 
         Ethereum Virtual Machine File System reference client,
         used by the 'pub' to write recipes undeletably.
 
 
-.. [6]  `evm-gpg`_
+.. [6]  |evm-gpg|_
 
         OpenPGP on Ethereum specification reference client,
         used by the 'pub' to sign the recipes.
 
 
-.. [7]  `evm-contract-call`_
+.. [7]  |evm-contract-call|_
 
         EVM Toolchain contract caller, used to interact
         with the programs
@@ -91,7 +91,7 @@ See also
         documentation.
 
 
-.. [9]  `LibEVM library`_
+.. [9]  `LibEVM library documentation`_
 
         The 'pub' program is written using the library's
         functions.
