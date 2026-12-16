@@ -31,6 +31,11 @@
 Local User Repository (lur) documentation authors
 ====================================================================================================================================
 
+.. image:: https://lur.data.humaninstrumentalityproject.org/lurscape.png
+   :alt: Ur logo
+   :width: 500px
+   :align: center
+
 * Pellegrino Prevete
 
   * eth-mail: `dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf <ethmailto:dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf>`_

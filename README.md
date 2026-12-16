@@ -29,7 +29,7 @@
 <div
    align="center">
   <img
-     src="https://raw.githubusercontent.com/themartiancompany/lur-data/9cae32a9f11bcaa0dc02d7c7c0ac6416efdfa214/lurbased.png"
+     src="https://lur.data.humaninstrumentalityproject.org/lurscape.png"
      width="500"
      align="center"
   />
