@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Local User Repository (lur) manual pages</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 80%;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+     property="og:title"
+     content="Local User Repository manual"
+  />
+  <meta
+   property="og:description"
+   content="The Local User Repository (lur) software manual."
+  />
+  <meta
+    property="og:url"
+    content="https://lur.man.humaninstrumentalityproject.org"
+  />
+  <meta
+    property="og:image"
+    content="https://lur.man.humaninstrumentalityproject.org/lurscape.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+<section id="local-user-repository-lur-manual-pages"
+class="title document">
+<h1 class="title">Local User Repository (lur) manual pages</h1>
+<img src="https://lur.data.humaninstrumentalityproject.org/lurscape.png"
+class="align-center" style="width: 500px;" alt="Ur logo" />
+<h2 id="gnu-bash-reference-client-manual">GNU Bash reference client
+manual</h2>
+<table id="footnote-1" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[1]</td>
+<td><p><a
+href="https://lur.man.humaninstrumentalityproject.org/lur.html"
+class="reference external"><strong>lur</strong></a></p>
+<p>The Local User Repository <em>lur</em> is the local user repository
+manager of the User Repository <em>ur</em>, the program which
+orchestrates Ur universal recipes' from-source package build
+process.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<table id="footnote-2" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[2]</td>
+<td><p><a href="https://ur.man.humaninstrumentalityproject.org/ur.html"
+class="reference external"><strong>lur</strong></a></p>
+<p>Ur reference client program.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-3" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[3]</td>
+<td><p><a
+href="https://aspe.man.humaninstrumentalityproject.org/aspe.html"
+class="reference external"><strong>aspe</strong></a></p>
+<p>Ur reference downloader client.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-4" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[4]</td>
+<td><p><a
+href="https://pub.man.humaninstrumentalityproject.org/pub.html"
+class="reference external"><strong>pub</strong></a></p>
+<p>Reference utility to publish packages on the Ur.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-5" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[5]</td>
+<td><p><a
+href="https://evmfs.man.humaninstrumentalityproject.org/evmfs.html"
+class="reference external"><strong>evmfs</strong></a></p>
+<p>Ethereum Virtual Machine File System reference client, used by the
+'pub' to write recipes undeletably.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-6" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[6]</td>
+<td><p><a
+href="https://evm-gnupg.man.humaninstrumentalityproject.org/evm-gpg.html"
+class="reference external"><strong>evm-gpg</strong></a></p>
+<p>OpenPGP on Ethereum specification reference client, used by the 'pub'
+to sign the recipes.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-7" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[7]</td>
+<td><p><a
+href="https://evm-contracts-tools.man.humaninstrumentalityproject.org/evm-contract-call.html"
+class="reference external"><strong>evm-contract-call</strong></a></p>
+<p>EVM Toolchain contract caller, used to interact with the
+programs</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-8" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[8]</td>
+<td><p><a href="https://ur.docs.humaninstrumentalityproject.org"
+class="reference external">Ur documentation</a></p>
+<p>Ur uncensorable and undeletable application store
+documentation.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-9" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[9]</td>
+<td><p><a href="https://libevm.docs.humaninstrumentalityproject.org"
+class="reference external">LibEVM library documentation</a></p>
+<p>The 'pub' program is written using the library's functions.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-10" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[10]</td>
+<td><p><a href="https://github.com/themartiancompany/lur"
+class="reference external">Lur Github git source code repository</a></p>
+<p>Lur's The Martian Company's Github mirror.</p></td>
+</tr>
+</tbody>
+</table>
+<table id="footnote-11" class="docutils footnote" data-frame="void"
+data-rules="none">
+<tbody data-valign="top">
+<tr>
+<td class="label">[11]</td>
+<td><p><a
+href="https://lur.man.humaninstrumentalityproject.org/AUTHORS.html"
+class="reference external">Manuals' authors</a></p>
+<p>Lur documentation authors.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="bugs">Bugs</h2>
+<p><a href="https://github.com/themartiancompany/lur/-/issues"
+class="reference external">https://github.com/themartiancompany/lur/-/issues</a></p>
+<h2 id="copyright">Copyright</h2>
+<p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
+</section>
+</body>
+</html>
