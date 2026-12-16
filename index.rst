@@ -31,7 +31,7 @@
 Local User Repository (lur) manual pages
 ==============================================================================
 
-.. image:: https://raw.githubusercontent.com/themartiancompany/lur-data/9cae32a9f11bcaa0dc02d7c7c0ac6416efdfa214/lurbased.png
+.. image:: https://lur.data.humaninstrumentalityproject.org/lurscape.png
    :alt: Ur logo
    :width: 500px
    :align: center
@@ -40,7 +40,7 @@ Local User Repository (lur) manual pages
 GNU Bash reference client manual
 ==================================
 
-.. [1]  `lur`_
+.. [1]  |lur|_
 
         The Local User Repository *lur* is the
         local user repository manager of
@@ -102,7 +102,7 @@ See also
          Lur's The Martian Company's Github
          mirror.
 
-.. [11]  `Documentation authors`_
+.. [11]  `Manuals' authors`_
 
          Lur documentation authors.
 
