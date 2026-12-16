@@ -14,8 +14,10 @@
 .. |evmfs| replace:: **evmfs**
 .. _evmfs:
      https://evmfs.man.humaninstrumentalityproject.org/evmfs.html
+.. |evm-gpg| replace:: **evm-gpg**
 .. _evm-gpg:
      https://evm-gnupg.man.humaninstrumentalityproject.org/evm-gpg.html
+.. |evm-contract-call| replace:: **evm-contract-call**
 .. _evm-contract-call:
      https://evm-contracts-tools.man.humaninstrumentalityproject.org/evm-contract-call.html
 .. _Ur documentation:
